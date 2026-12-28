@@ -36,10 +36,15 @@ export interface ProfileData {
   aboutStory: string;
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
+  commissionInfoUrl: string;
+  supportLinks: {
+    label: string;
+    href: string;
+  }[];
   socials: {
     label: string;
     href: string;
-    kind: "youtube" | "x" | "discord" | "mail";
+    kind: "youtube" | "x" | "discord" | "tiktok" | "mail";
   }[];
 }
 
@@ -96,9 +101,20 @@ export const profile: ProfileData = {
   ],
   // The commissions section stays hidden until this has entries.
   commissions: [],
+  commissionInfoUrl:
+    "https://docs.google.com/spreadsheets/d/13PrmxtpNlf5MKitAvOysbVWOqim3C16gLfUjRyMw8KA/edit?usp=sharing",
+  supportLinks: [
+    { label: "Tako", href: "https://tako.id/Jelzy_Archivies/gift" },
+    { label: "Trakteer", href: "https://trakteer.id/JelzyArchivies" },
+  ],
   socials: [
     { label: "YouTube", href: "https://youtube.com/@JelzyArchivies", kind: "youtube" },
     { label: "Discord", href: "https://discord.com/invite/FZhTVHt7Rx", kind: "discord" },
     { label: "X / Twitter", href: "https://x.com/Jelzy_Archivies", kind: "x" },
+    {
+      label: "TikTok",
+      href: "https://www.tiktok.com/@jelzy_archivies",
+      kind: "tiktok",
+    },
   ],
 };
