@@ -8,26 +8,25 @@
   --subtle: #57534e;
   --surface: rgba(255, 255, 255, 0.8);
   --border-soft: rgba(177, 190, 243, 0.45);
-  --aurora-light-canvas:
-    radial-gradient(105% 80% at 20% 18%, rgba(177, 190, 243, 0.88), transparent 68%),
-    radial-gradient(85% 70% at 86% 82%, rgba(243, 230, 177, 0.62), transparent 62%),
-    linear-gradient(145deg, #bfcaf5 0%, #e4e9fb 54%, #f5ecc8 100%);
-  --soft-aurora: repeating-linear-gradient(
-    105deg,
-    rgba(177, 190, 243, 0.94) 8%,
-    rgba(177, 190, 243, 0.72) 17%,
-    rgba(250, 249, 246, 0.72) 21%,
-    rgba(243, 230, 177, 0.74) 25%,
-    rgba(177, 190, 243, 0.94) 33%
-  );
-  --light-base: repeating-linear-gradient(
-    105deg,
-    rgba(250, 249, 246, 0.78) 0%,
-    rgba(250, 249, 246, 0.78) 4%,
-    transparent 9%,
-    transparent 16%,
-    rgba(250, 249, 246, 0.78) 20%
-  );
+  --winter-canvas:
+    radial-gradient(90% 72% at 88% 8%, rgba(255, 217, 160, 0.42), transparent 62%),
+    radial-gradient(80% 68% at 12% 18%, rgba(177, 190, 243, 0.52), transparent 70%),
+    linear-gradient(145deg, #c4d3e8 0%, #e0e8f4 54%, #f6efd8 100%);
+  --diamond-pattern:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 95px,
+      rgba(90, 110, 150, 0.05) 95px,
+      rgba(90, 110, 150, 0.05) 96px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 95px,
+      rgba(90, 110, 150, 0.05) 95px,
+      rgba(90, 110, 150, 0.05) 96px
+    );
 }
 
 .dark {
@@ -37,6 +36,25 @@
   --subtle: #a1a1aa;
   --surface: rgba(14, 18, 48, 0.72);
   --border-soft: rgba(177, 190, 243, 0.2);
+  --winter-canvas:
+    radial-gradient(85% 68% at 88% 8%, rgba(255, 217, 160, 0.24), transparent 62%),
+    radial-gradient(80% 70% at 12% 18%, rgba(177, 190, 243, 0.28), transparent 70%),
+    linear-gradient(145deg, #121c3a 0%, #2b3d66 56%, #301b0e 100%);
+  --diamond-pattern:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 95px,
+      rgba(255, 255, 255, 0.05) 95px,
+      rgba(255, 255, 255, 0.05) 96px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 95px,
+      rgba(255, 255, 255, 0.05) 95px,
+      rgba(255, 255, 255, 0.05) 96px
+    );
 }
 
 @theme inline {
@@ -49,16 +67,6 @@
   --font-sans: var(--font-jakarta-sans);
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
-  --animate-aurora: aurora 60s linear infinite;
-}
-
-@keyframes aurora {
-  from {
-    background-position: 50% 50%, 50% 50%;
-  }
-  to {
-    background-position: 350% 50%, 350% 50%;
-  }
 }
 
 html {
@@ -118,4 +126,3 @@ select:disabled,
     transition-duration: 0.01ms !important;
   }
 }
-

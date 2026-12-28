@@ -23,7 +23,7 @@ export function HoverEffect({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 items-start gap-3 md:grid-cols-2",
+        "grid grid-cols-1 items-start gap-3 md:grid-cols-3",
         className
       )}
     >
@@ -60,7 +60,7 @@ export function HoverEffect({
                   src={item.image}
                   alt={item.imageAlt ?? item.title ?? "Artwork"}
                   fill
-                  sizes="(max-width: 768px) 100vw, 448px"
+                  sizes="(max-width: 767px) 100vw, 320px"
                   style={{
                     objectFit: item.imageFit ?? "cover",
                     objectPosition: item.imagePosition ?? "center",

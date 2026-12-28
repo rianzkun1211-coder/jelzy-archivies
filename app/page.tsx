@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ThemeControls } from "@/components/theme-controls";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { SnowSparklesBackground } from "@/components/ui/snow-sparkles-background";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { FlipWords } from "@/components/ui/flip-words";
@@ -75,7 +75,7 @@ export default function Home() {
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col">
-      <AuroraBackground fullPage className="w-full">
+      <SnowSparklesBackground className="w-full">
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col px-6 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-10">
           <header className="flex items-center justify-between gap-3">
             <a
@@ -291,7 +291,7 @@ export default function Home() {
             <FloatingDock items={dockItems} />
           </div>
         </div>
-      </AuroraBackground>
+      </SnowSparklesBackground>
     </div>
   );
 }

@@ -71,9 +71,9 @@ export const profile: ProfileData = {
   artworks: [
     {
       title: "Key Visual",
-      credit: "4:3 Artwork Placeholder",
+      credit: "3:4 Artwork Placeholder",
       href: "#artwork",
-      aspectRatio: "4:3",
+      aspectRatio: "3:4",
       imageFit: "cover",
       imagePosition: "center",
     },
@@ -83,6 +83,14 @@ export const profile: ProfileData = {
       href: "#artwork",
       aspectRatio: "4:3",
       imageFit: "contain",
+      imagePosition: "center",
+    },
+    {
+      title: "Pandavvasona",
+      credit: "9:16 Artwork Placeholder",
+      href: "#artwork",
+      aspectRatio: "9:16",
+      imageFit: "cover",
       imagePosition: "center",
     },
   ],
