@@ -119,6 +119,3 @@ select:disabled,
   }
 }
 
-html[data-aurora-motion="paused"] .aurora-layer::after {
-  animation-play-state: paused;
-}

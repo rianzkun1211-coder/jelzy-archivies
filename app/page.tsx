@@ -90,9 +90,6 @@ export default function Home() {
 
             <div className="flex items-center gap-2.5">
               <div className="hidden min-h-11 items-center gap-2 rounded-full border border-stone-300/80 bg-white/80 px-3.5 text-xs text-stone-700 backdrop-blur-sm md:inline-flex dark:border-[#B1BEF3]/20 dark:bg-[#0E1230]/75 dark:text-zinc-200">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
                 <span>{profile.availability}</span>
               </div>
               <ThemeControls />
@@ -171,7 +168,11 @@ export default function Home() {
                         alt={`${profile.name} character banner`}
                         fill
                         sizes="(max-width: 768px) 100vw, 896px"
-                        className="object-cover"
+                        style={{
+                          objectFit: profile.aboutBannerImageFit ?? "cover",
+                          objectPosition:
+                            profile.aboutBannerImagePosition ?? "center",
+                        }}
                       />
                     </div>
                   ) : (

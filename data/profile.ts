@@ -6,6 +6,10 @@ export interface ArtworkItem {
   /** Path under public/, e.g. "/images/key-visual.webp". Placeholder shows while empty. */
   image?: string;
   imageAlt?: string;
+  /** "cover" crops to fill the card; "contain" shows the whole image. */
+  imageFit?: "cover" | "contain";
+  /** CSS object-position, e.g. "center", "top", "50% 30%". */
+  imagePosition?: string;
 }
 
 export interface ProfileData {
@@ -25,6 +29,10 @@ export interface ProfileData {
   aboutBannerAspect: string;
   /** Path under public/, e.g. "/images/banner.webp". Placeholder shows while empty. */
   aboutBannerImage?: string;
+  /** "cover" crops to fill the banner; "contain" shows the whole image. */
+  aboutBannerImageFit?: "cover" | "contain";
+  /** CSS object-position, e.g. "center", "top", "50% 30%". */
+  aboutBannerImagePosition?: string;
   aboutStory: string;
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
@@ -56,6 +64,8 @@ export const profile: ProfileData = {
     "Your little cup of comfort to come home to",
   aboutBannerLabel: "16:9 Character Sheet / Banner Placeholder",
   aboutBannerAspect: "16:9",
+  aboutBannerImageFit: "cover",
+  aboutBannerImagePosition: "center",
   aboutStory:
     "Nyahooo! I'm Jelzy, a snow leopard girl barista living in a cozy cabin surrounded by snow. Whether you're here to relax, chat, or simply enjoy a warm cup of coffee, I hope my little cafe can become a place you'll always love coming back to.",
   artworks: [
@@ -64,19 +74,23 @@ export const profile: ProfileData = {
       credit: "4:3 Artwork Placeholder",
       href: "#artwork",
       aspectRatio: "4:3",
+      imageFit: "cover",
+      imagePosition: "center",
     },
     {
       title: "Character Sheet",
       credit: "4:3 Artwork Placeholder",
       href: "#artwork",
       aspectRatio: "4:3",
+      imageFit: "contain",
+      imagePosition: "center",
     },
   ],
   // The commissions section stays hidden until this has entries.
   commissions: [],
   socials: [
     { label: "YouTube", href: "https://youtube.com/@JelzyArchivies", kind: "youtube" },
-    { label: "Discord", href: "https://discord.com/invite/FZhTVHT7Rx", kind: "discord" },
+    { label: "Discord", href: "https://discord.com/invite/FZhTVHt7Rx", kind: "discord" },
     { label: "X / Twitter", href: "https://x.com/Jelzy_Archivies", kind: "x" },
   ],
 };

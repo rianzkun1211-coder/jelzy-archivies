@@ -54,14 +54,17 @@ export function HoverEffect({
             {item.image ? (
               <div
                 style={{ aspectRatio: toCssAspectRatio(item.aspectRatio) }}
-                className="relative w-full overflow-hidden rounded-xl"
+                className="relative w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#B1BEF3]/20 via-stone-50 to-[#F3E6B1]/25 dark:from-[#0E1230]/65 dark:via-zinc-900 dark:to-[#301B0E]/65"
               >
                 <Image
                   src={item.image}
                   alt={item.imageAlt ?? item.title ?? "Artwork"}
                   fill
                   sizes="(max-width: 768px) 100vw, 448px"
-                  className="object-cover"
+                  style={{
+                    objectFit: item.imageFit ?? "cover",
+                    objectPosition: item.imagePosition ?? "center",
+                  }}
                 />
               </div>
             ) : (
