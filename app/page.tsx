@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowDownRight,
   Home as HomeIcon,
@@ -158,20 +159,37 @@ export default function Home() {
                 icon={<User className="h-4 w-4" aria-hidden="true" />}
                 title="A bit about me"
                 header={
-                  <div
-                    style={{
-                      aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
-                    }}
-                    className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-gradient-to-br from-[#B1BEF3]/25 via-stone-50 to-[#F3E6B1]/30 text-stone-700 dark:border-[#B1BEF3]/25 dark:from-[#0E1230]/70 dark:via-[#1b1624]/70 dark:to-[#301B0E]/70 dark:text-zinc-300"
-                  >
-                    <ImageIcon
-                      className="h-8 w-8 stroke-[1.5]"
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono text-xs">
-                      {profile.aboutBannerLabel}
-                    </span>
-                  </div>
+                  profile.aboutBannerImage ? (
+                    <div
+                      style={{
+                        aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
+                      }}
+                      className="relative w-full overflow-hidden rounded-2xl"
+                    >
+                      <Image
+                        src={profile.aboutBannerImage}
+                        alt={`${profile.name} character banner`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 896px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        aspectRatio: toCssAspectRatio(profile.aboutBannerAspect),
+                      }}
+                      className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-gradient-to-br from-[#B1BEF3]/25 via-stone-50 to-[#F3E6B1]/30 text-stone-700 dark:border-[#B1BEF3]/25 dark:from-[#0E1230]/70 dark:via-[#1b1624]/70 dark:to-[#301B0E]/70 dark:text-zinc-300"
+                    >
+                      <ImageIcon
+                        className="h-8 w-8 stroke-[1.5]"
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-xs">
+                        {profile.aboutBannerLabel}
+                      </span>
+                    </div>
+                  )
                 }
                 description={profile.aboutStory}
               />
@@ -188,18 +206,20 @@ export default function Home() {
             <HoverEffect items={profile.artworks} />
           </section>
 
-          <section id="commissions" className="scroll-mt-16">
-            <div className="mb-8 max-w-xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-zinc-100">
-                Arts &amp;{" "}
-                <span className="font-serif font-normal italic text-stone-700 dark:text-zinc-200">
-                  Commissions
-                </span>
-              </h2>
-            </div>
+          {profile.commissions.length > 0 && (
+            <section id="commissions" className="scroll-mt-16">
+              <div className="mb-8 max-w-xl">
+                <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-zinc-100">
+                  Arts &amp;{" "}
+                  <span className="font-serif font-normal italic text-stone-700 dark:text-zinc-200">
+                    Commissions
+                  </span>
+                </h2>
+              </div>
 
-            <HoverEffect items={profile.commissions} />
-          </section>
+              <HoverEffect items={profile.commissions} />
+            </section>
+          )}
 
           <section id="contact" className="scroll-mt-16">
             <div className="relative overflow-hidden rounded-[2rem] border border-stone-200/85 bg-white/85 p-8 backdrop-blur-sm sm:p-12 dark:border-[#B1BEF3]/20 dark:bg-[#0E1230]/75">
@@ -216,19 +236,22 @@ export default function Home() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-zinc-200">
                   Come hang out on stream, share fan art, or reach out for
-                  collabs and inquiries, my inbox is always open.
+                  collabs and inquiries
+                  {profile.email ? ", my inbox is always open." : "."}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0E1230] px-6 text-sm font-medium text-[#F3E6B1] transition-colors hover:bg-[#19204d] active:scale-[0.98] dark:bg-[#F3E6B1] dark:text-[#0E1230] dark:hover:bg-[#f7edd0]"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Send an email</span>
-                  </a>
-                  <CopyEmailButton email={profile.email} />
-                </div>
+                {profile.email && (
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0E1230] px-6 text-sm font-medium text-[#F3E6B1] transition-colors hover:bg-[#19204d] active:scale-[0.98] dark:bg-[#F3E6B1] dark:text-[#0E1230] dark:hover:bg-[#f7edd0]"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <span>Send an email</span>
+                    </a>
+                    <CopyEmailButton email={profile.email} />
+                  </div>
+                )}
 
                 <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-6 dark:border-[#B1BEF3]/15">
                   {profile.socials.map((social) => (

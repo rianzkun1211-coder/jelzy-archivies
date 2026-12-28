@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Image as ImageIcon } from "lucide-react";
@@ -50,15 +51,30 @@ export function HoverEffect({
           </AnimatePresence>
 
           <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200/80 bg-white/85 p-3 transition-colors duration-200 group-hover:border-stone-300/80 dark:border-zinc-800 dark:bg-zinc-900/80 dark:group-hover:border-zinc-700">
-            <div
-              style={{ aspectRatio: toCssAspectRatio(item.aspectRatio) }}
-              className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-dashed border-stone-300 bg-gradient-to-br from-[#B1BEF3]/20 via-stone-50 to-[#F3E6B1]/25 text-stone-600 dark:border-[#B1BEF3]/25 dark:from-[#0E1230]/65 dark:via-[#1b1624]/65 dark:to-[#301B0E]/65 dark:text-zinc-300"
-            >
-              <ImageIcon className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
-              {item.credit && (
-                <span className="font-mono text-xs">{item.credit}</span>
-              )}
-            </div>
+            {item.image ? (
+              <div
+                style={{ aspectRatio: toCssAspectRatio(item.aspectRatio) }}
+                className="relative w-full overflow-hidden rounded-xl"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt ?? item.title ?? "Artwork"}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 448px"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <div
+                style={{ aspectRatio: toCssAspectRatio(item.aspectRatio) }}
+                className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-dashed border-stone-300 bg-gradient-to-br from-[#B1BEF3]/20 via-stone-50 to-[#F3E6B1]/25 text-stone-600 dark:border-[#B1BEF3]/25 dark:from-[#0E1230]/65 dark:via-[#1b1624]/65 dark:to-[#301B0E]/65 dark:text-zinc-300"
+              >
+                <ImageIcon className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
+                {item.credit && (
+                  <span className="font-mono text-xs">{item.credit}</span>
+                )}
+              </div>
+            )}
             {item.title && (
               <div className="px-1 pt-3 pb-1">
                 <h3 className="text-sm font-medium text-stone-800 dark:text-zinc-200">

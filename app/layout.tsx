@@ -21,7 +21,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https:/JelzyArchivies.com";
+// Set NEXT_PUBLIC_SITE_URL in Vercel once the live domain is known.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,21 +35,14 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${profile.name} · ${profile.role}`,
-      },
-    ],
+    // Add images: [{ url: "/og-image.png", width: 1200, height: 630 }]
+    // once public/og-image.png exists.
   },
   twitter: {
     card: "summary_large_image",
     title: `${profile.name} · ${profile.role}`,
     description: profile.intro,
     creator: profile.handle,
-    images: ["/og-image.png"],
   },
 };
 

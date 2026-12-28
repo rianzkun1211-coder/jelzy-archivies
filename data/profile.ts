@@ -3,6 +3,9 @@ export interface ArtworkItem {
   credit?: string;
   href?: string;
   aspectRatio?: string;
+  /** Path under public/, e.g. "/images/key-visual.webp". Placeholder shows while empty. */
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ProfileData {
@@ -20,6 +23,8 @@ export interface ProfileData {
   intro: string;
   aboutBannerLabel: string;
   aboutBannerAspect: string;
+  /** Path under public/, e.g. "/images/banner.webp". Placeholder shows while empty. */
+  aboutBannerImage?: string;
   aboutStory: string;
   artworks: ArtworkItem[];
   commissions: ArtworkItem[];
@@ -35,12 +40,13 @@ export interface ProfileData {
  * Replace these placeholders with your character info, artwork, and links.
  */
 export const profile: ProfileData = {
-  name: "Jelzy Archvies",
+  name: "Jelzy Archivies",
   initials: "JA",
   handle: "@Jelzy_Archivies",
   role: "Independent VTuber",
   availability: "Livestreams · Cozy Games · Freetalk",
-  email: "hello@minasora.example",
+  // Fill in once Jelzy has a VTuber email; contact buttons stay hidden while empty.
+  email: "",
   greeting: "Nyahooo! I'm Jelzy Archivies",
   headlinePrefix: "Welcome to my",
   headlineHighlight: "cozy, comforting",
@@ -66,16 +72,11 @@ export const profile: ProfileData = {
       aspectRatio: "4:3",
     },
   ],
-  commissions: [
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
-    { aspectRatio: "4:3", href: "#commissions" },
-  ],
+  // The commissions section stays hidden until this has entries.
+  commissions: [],
   socials: [
-    { label: "YouTube", href: "https://youtube.com/JelzyArchivies", kind: "youtube" },
+    { label: "YouTube", href: "https://youtube.com/@JelzyArchivies", kind: "youtube" },
     { label: "Discord", href: "https://discord.com/invite/FZhTVHT7Rx", kind: "discord" },
     { label: "X / Twitter", href: "https://x.com/Jelzy_Archivies", kind: "x" },
-    { label: "Email", href: "mailto:hello@minasora.example", kind: "mail" },
   ],
 };

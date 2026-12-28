@@ -1,24 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Pause, Play, Sun } from "lucide-react";
 
-export function ThemeControls() {
-  const [isDark, setIsDark] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "data-aurora-motion"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const root = document.documentElement;
-    delete root.dataset.lightTone;
-    setIsDark(root.classList.contains("dark"));
-    setIsPaused(root.dataset.auroraMotion === "paused");
-  }, []);
+function getIsDark() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getIsPaused() {
+  return document.documentElement.dataset.auroraMotion === "paused";
+}
+
+export function ThemeControls() {
+  const isDark = useSyncExternalStore(subscribe, getIsDark, () => false);
+  const isPaused = useSyncExternalStore(subscribe, getIsPaused, () => false);
 
   const toggleTheme = () => {
     const root = document.documentElement;
     const nextDark = !root.classList.contains("dark");
     root.classList.toggle("dark", nextDark);
-    setIsDark(nextDark);
     try {
       localStorage.setItem("jelzy-theme", nextDark ? "dark" : "light");
     } catch {}
@@ -26,13 +35,11 @@ export function ThemeControls() {
 
   const toggleMotion = () => {
     const root = document.documentElement;
-    const nextPaused = root.dataset.auroraMotion !== "paused";
-    if (nextPaused) {
-      root.dataset.auroraMotion = "paused";
-    } else {
+    if (root.dataset.auroraMotion === "paused") {
       delete root.dataset.auroraMotion;
+    } else {
+      root.dataset.auroraMotion = "paused";
     }
-    setIsPaused(nextPaused);
   };
 
   return (
